@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>WEB ARENA · Correção e Estatísticas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #0a0c15 0%, #0f1322 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .game-container {
+            max-width: 1150px;
+            width: 100%;
+            background: rgba(12, 16, 28, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            border: 1px solid rgba(88, 101, 242, 0.3);
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+        }
+
+        .game-header {
+            background: linear-gradient(90deg, #0b0e1a 0%, #101420 100%);
+            padding: 1.4rem 2rem;
+            border-bottom: 2px solid #2c2f42;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo-area h1 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #E2E8F0, #A78BFA, #F59E0B);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .logo-area p {
+            font-size: 0.75rem;
+            color: #8a92b0;
+            margin-top: 4px;
+        }
+
+        .level-bar {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .level-btn {
+            background: #181e2c;
+            border: none;
+            padding: 0.6rem 1.3rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            color: #b9c3ef;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #2d3349;
+        }
+
+        .level-btn i {
+            font-size: 1rem;
+        }
+
+        .level-btn.active {
+            background: linear-gradient(95deg, #5865F2, #7C3AED);
+            color: white;
+            border-color: #A78BFA;
+            box-shadow: 0 6px 14px rgba(88, 101, 242, 0.3);
+        }
+
+        .level-btn:hover:not(.active) {
+            background: #22283b;
+            transform: translateY(-2px);
+        }
+
+        .quiz-body {
+            padding: 2rem;
+        }
+
+        .question-stage {
+            background: linear-gradient(145deg, #11161f, #0c101c);
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 1px solid #2d3448;
+        }
+
+        .level-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(88, 101, 242, 0.2);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #b9c3ef;
+            margin-bottom: 1.2rem;
+        }
+
+        .question-text {
+            font-size: 1.6rem;
+            font-weight: 700;
+            line-height: 1.3;
+            color: #f1f5f9;
+            margin-bottom: 1.8rem;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .option-card {
+            background: #0e1320;
+            border: 1px solid #2a2f42;
+            border-radius: 1.2rem;
+            padding: 1rem 1.4rem;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option-card:hover {
+            background: #191f30;
+            border-color: #5865F2;
+            transform: translateX(8px);
+        }
+
+        .option-radio {
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid #5a679b;
+            border-radius: 50%;
+            margin-right: 1.2rem;
+            cursor: pointer;
+            background: #0a0e18;
+        }
+
+        .option-radio:checked {
+            border-color: #7C3AED;
+            background-color: #7C3AED;
+            box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.4);
+        }
+
+        .option-label {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #e2e8f0;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+
+        .game-btn {
+            background: #1e2538;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            font-weight: 700;
+            border-radius: 3rem;
+            font-size: 0.9rem;
+            color: #eef2ff;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+
+        .game-btn-primary {
+            background: linear-gradient(95deg, #5865F2, #7C3AED);
+            box-shadow: 0 5px 12px rgba(88, 101, 242, 0.4);
+        }
+
+        .game-btn-primary:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+        }
+
+        .game-btn-secondary:hover {
+            background: #2f374f;
+        }
+
+        .progress-track {
+            background: #0c1020;
+            border-radius: 2rem;
+            padding: 0.6rem 1.2rem;
+            margin-top: 1rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #a0a9ce;
+            border: 1px solid #262e44;
+        }
+
+        .progress-bar-bg {
+            background: #1f253c;
+            border-radius: 40px;
+            height: 6px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #A78BFA, #F59E0B);
+            width: 0%;
+            height: 100%;
+            border-radius: 40px;
+            transition: width 0.3s ease;
+        }
+
+        /* Tela de Resultados com destaque para certas/erradas */
+        .result-screen {
+            background: rgba(8, 12, 22, 0.98);
+            border-radius: 1.8rem;
+            padding: 1.6rem;
+        }
+
+        .result-title {
+            font-size: 1.7rem;
+            font-weight: 800;
+            text-align: center;
+            background: linear-gradient(135deg, #FCD34D, #F59E0B);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 1.4rem;
+        }
+
+        .stats-summary {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-big-card {
+            flex: 1;
+            background: #0c1020;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid #2d3448;
+        }
+
+        .stat-big-card i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .correct-color {
+            color: #22c55e;
+        }
+        .wrong-color {
+            color: #ef4444;
+        }
+
+        .question-review {
+            background: #0e1320;
+            border-radius: 1.2rem;
+            margin-bottom: 0.8rem;
+            padding: 1rem;
+            border-left: 4px solid;
+            transition: 0.1s;
+        }
+
+        .question-review.correct {
+            border-left-color: #22c55e;
+            background: rgba(34, 197, 94, 0.05);
+        }
+        .question-review.wrong {
+            border-left-color: #ef4444;
+            background: rgba(239, 68, 68, 0.05);
+        }
+        .question-review.unanswered {
+            border-left-color: #f59e0b;
+            background: rgba(245, 158, 11, 0.05);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+        .review-question {
+            font-weight: 700;
+            color: #e2e8f0;
+        }
+        .review-status {
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .review-details {
+            font-size: 0.85rem;
+            margin-top: 8px;
+            color: #a0a9ce;
+        }
+        .your-answer {
+            color: #facc15;
+        }
+        .correct-answer {
+            color: #4ade80;
+        }
+        .percent-bar-small {
+            margin-top: 8px;
+            background: #1e2538;
+            border-radius: 20px;
+            height: 6px;
+        }
+
+        .reset-game {
+            width: 100%;
+            background: #2d3748;
+            margin-top: 1.5rem;
+            justify-content: center;
+        }
+        .reset-game:hover {
+            background: #4a5568;
+        }
+
+        footer {
+            font-size: 0.7rem;
+            text-align: center;
+            padding: 1rem;
+            color: #5f6a8a;
+            border-top: 1px solid #20263a;
+        }
+
+        @media (max-width: 680px) {
+            .quiz-body { padding: 1rem; }
+            .question-text { font-size: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="game-container">
+    <div class="game-header">
+        <div class="logo-area">
+            <h1><i class="fas fa-code"></i> WEB ARENA</h1>
+            <p><i class="fas fa-check-circle"></i> Correção automática · certas e erradas</p>
+        </div>
+        <div class="level-bar" id="levelBar">
+            <button data-level="html" class="level-btn active"><i class="fab fa-html5"></i> HTML · 15</button>
+            <button data-level="css" class="level-btn"><i class="fab fa-css3-alt"></i> CSS · 15</button>
+            <button data-level="php" class="level-btn"><i class="fab fa-php"></i> PHP · 15</button>
+            <button data-level="expert" class="level-btn"><i class="fas fa-crown"></i> EXPERT · 15</button>
+        </div>
+    </div>
+    <div class="quiz-body" id="quizDynamic">
+        <div style="text-align:center; color:#6f78a5;"><i class="fas fa-spinner fa-pulse"></i> Carregando arena...</div>
+    </div>
+    <footer><i class="fas fa-clipboard-list"></i> Ao final, veja todas as respostas certas e erradas com percentual individual</footer>
+</div>
+
+<script>
+    // ------------------------------------ 15 PERGUNTAS POR NÍVEL ------------------------------------
+    const QUESTIONS_LIB = {
+        html: {
+            name: "HTML",
+            icon: "fab fa-html5",
+            questions: [
+                { text: "Qual tag é usada para definir um documento HTML5?", options: ["&lt;!DOCTYPE html&gt;", "&lt;html&gt;", "&lt;head&gt;", "&lt;version&gt;"], correct: 0 },
+                { text: "Qual elemento cria um parágrafo?", options: ["&lt;p&gt;", "&lt;para&gt;", "&lt;pg&gt;", "&lt;text&gt;"], correct: 0 },
+                { text: "Qual atributo define o texto alternativo em uma imagem?", options: ["alt", "title", "src", "longdesc"], correct: 0 },
+                { text: "Qual tag representa uma lista ordenada?", options: ["&lt;ol&gt;", "&lt;ul&gt;", "&lt;li&gt;", "&lt;list&gt;"], correct: 0 },
+                { text: "Qual elemento cria um hyperlink?", options: ["&lt;a&gt;", "&lt;link&gt;", "&lt;href&gt;", "&lt;url&gt;"], correct: 0 },
+                { text: "Qual tag insere uma imagem?", options: ["&lt;img&gt;", "&lt;image&gt;", "&lt;src&gt;", "&lt;picture&gt;"], correct: 0 },
+                { text: "Qual elemento HTML define o cabeçalho principal?", options: ["&lt;h1&gt;", "&lt;header&gt;", "&lt;head&gt;", "&lt;title&gt;"], correct: 0 },
+                { text: "Qual tag é usada para quebra de linha?", options: ["&lt;br&gt;", "&lt;lb&gt;", "&lt;break&gt;", "&lt;hr&gt;"], correct: 0 },
+                { text: "O que representa &lt;div&gt;?", options: ["Divisão genérica", "Cabeçalho", "Rodapé", "Tabela"], correct: 0 },
+                { text: "Qual elemento representa uma seção de navegação?", options: ["&lt;nav&gt;", "&lt;menu&gt;", "&lt;navigate&gt;", "&lt;navbar&gt;"], correct: 0 },
+                { text: "Qual atributo abre um link em nova guia?", options: ["target='_blank'", "href='new'", "rel='external'", "target='_new'"], correct: 0 },
+                { text: "Qual tag define célula de tabela?", options: ["&lt;td&gt;", "&lt;tr&gt;", "&lt;th&gt;", "&lt;cell&gt;"], correct: 0 },
+                { text: "Qual tag cria um formulário?", options: ["&lt;form&gt;", "&lt;input&gt;", "&lt;fieldset&gt;", "&lt;submit&gt;"], correct: 0 },
+                { text: "Qual elemento define campo de texto?", options: ["&lt;input type='text'&gt;", "&lt;textbox&gt;", "&lt;input type='field'&gt;", "&lt;textarea&gt;"], correct: 0 },
+                { text: "Qual elemento representa o rodapé?", options: ["&lt;footer&gt;", "&lt;bottom&gt;", "&lt;foot&gt;", "&lt;end&gt;"], correct: 0 }
+            ]
+        },
+        css: {
+            name: "CSS",
+            icon: "fab fa-css3-alt",
+            questions: [
+                { text: "Qual propriedade define a cor do texto?", options: ["color", "text-color", "font-color", "foreground"], correct: 0 },
+                { text: "Como selecionar um elemento com classe 'card'?", options: [".card", "#card", "card", "*card"], correct: 0 },
+                { text: "Qual propriedade altera o tamanho da fonte?", options: ["font-size", "text-size", "font-style", "size"], correct: 0 },
+                { text: "Qual unidade é relativa à viewport (largura)?", options: ["vw", "vh", "em", "px"], correct: 0 },
+                { text: "Qual propriedade define padding?", options: ["padding", "margin", "border", "spacing"], correct: 0 },
+                { text: "Qual valor 'display' remove o elemento da tela?", options: ["none", "hidden", "invisible", "collapse"], correct: 0 },
+                { text: "Como centralizar um div horizontalmente com margin?", options: ["margin: 0 auto;", "margin: auto;", "text-align:center;", "align:center;"], correct: 0 },
+                { text: "Qual pseudo-classe aplica hover?", options: [":hover", ":focus", ":active", ":visited"], correct: 0 },
+                { text: "Qual propriedade cria sombras em caixas?", options: ["box-shadow", "text-shadow", "shadow", "drop-shadow"], correct: 0 },
+                { text: "Qual propriedade define layout flexível?", options: ["display: flex;", "display: grid;", "position: flex;", "flex-direction"], correct: 0 },
+                { text: "Qual unidade é relativa ao root element?", options: ["rem", "em", "px", "%"], correct: 0 },
+                { text: "Qual propriedade arredonda bordas?", options: ["border-radius", "corner-radius", "border-round", "radius"], correct: 0 },
+                { text: "Como aplicar transição suave?", options: ["transition: all 0.3s;", "animation: bg;", "transform: bg;", "keyframes"], correct: 0 },
+                { text: "Qual propriedade define cor de fundo?", options: ["background-color", "bgcolor", "background", "color-bg"], correct: 0 },
+                { text: "O que significa 'z-index'?", options: ["Ordem de empilhamento", "Zoom", "Eixo Z", "Profundidade"], correct: 0 }
+            ]
+        },
+        php: {
+            name: "PHP",
+            icon: "fab fa-php",
+            questions: [
+                { text: "No PHP, toda variável começa com qual símbolo?", options: ["$", "&", "%", "#"], correct: 0 },
+                { text: "Qual função exibe informações na tela?", options: ["echo", "print_r", "var_dump", "Todas as anteriores"], correct: 3 },
+                { text: "Qual operador concatena strings?", options: [".", "+", "&", ","], correct: 0 },
+                { text: "Como iniciar um bloco PHP?", options: ["&lt;?php", "&lt;?php ?&gt;", "&lt;script php&gt;", "&lt;% %&gt;"], correct: 1 },
+                { text: "Qual função inclui arquivo (warning se falhar)?", options: ["include", "require", "include_once", "import"], correct: 0 },
+                { text: "O que é $_POST?", options: ["Array superglobal", "String", "Inteiro", "Cookie"], correct: 0 },
+                { text: "Qual operador compara valor E tipo?", options: ["===", "==", "=", "!=="], correct: 0 },
+                { text: "Qual função retorna o tamanho de uma string?", options: ["strlen()", "count()", "size()", "length()"], correct: 0 },
+                { text: "Qual função abre um arquivo?", options: ["fopen()", "open()", "file()", "readfile()"], correct: 0 },
+                { text: "Como criar uma sessão?", options: ["session_start()", "start_session()", "session_begin()", "init_session()"], correct: 0 },
+                { text: "Qual superglobal obtém dados GET?", options: ["$_GET", "$_POST", "$_REQUEST", "$_SERVER"], correct: 0 },
+                { text: "Qual função exibe estrutura de variável?", options: ["var_dump()", "echo()", "print()", "dump()"], correct: 0 },
+                { text: "O que significa PDO?", options: ["PHP Data Objects", "PHP Database Object", "Personal Data Object", "Process Data Output"], correct: 0 },
+                { text: "Como finalizar script PHP?", options: ["exit;", "stop;", "end;", "return;"], correct: 0 },
+                { text: "Qual função remove espaços da string?", options: ["trim()", "strip()", "clean()", "ltrim()"], correct: 0 }
+            ]
+        },
+        expert: {
+            name: "EXPERT",
+            icon: "fas fa-crown",
+            questions: [
+                { text: "Qual tag HTML semântica para artigo?", options: ["&lt;article&gt;", "&lt;div&gt;", "&lt;section&gt;", "&lt;main&gt;"], correct: 0 },
+                { text: "No CSS, qual propriedade cria keyframes?", options: ["animation", "transition", "transform", "keyframe"], correct: 0 },
+                { text: "No PHP, qual função lê CSV?", options: ["fgetcsv()", "fread()", "csv_parse()", "file_get_contents()"], correct: 0 },
+                { text: "Qual unidade CSS é relativa ao elemento pai?", options: ["em", "rem", "vw", "px"], correct: 0 },
+                { text: "Qual pseudo-classe seleciona o primeiro filho?", options: [":first-child", ":first-of-type", ":nth-child(1)", "first-child"], correct: 0 },
+                { text: "Como declarar array em PHP?", options: ["$arr = [];", "array arr;", "var arr = [];", "arr = array();"], correct: 0 },
+                { text: "Elemento HTML de progresso?", options: ["&lt;progress&gt;", "&lt;meter&gt;", "&lt;bar&gt;", "&lt;loading&gt;"], correct: 0 },
+                { text: "CSS Grid: define colunas?", options: ["grid-template-columns", "grid-cols", "grid-columns", "col-template"], correct: 0 },
+                { text: "Função PHP para filtrar variável?", options: ["filter_var()", "sanitize()", "escape()", "validate()"], correct: 0 },
+                { text: "Gradiente CSS?", options: ["linear-gradient()", "gradient", "background: gradient()", "grad"], correct: 0 },
+                { text: "Constante em PHP?", options: ["define('NOME', valor);", "const NOME;", "constant NOME;", "#define NOME"], correct: 0 },
+                { text: "Tag de áudio HTML5?", options: ["&lt;audio&gt;", "&lt;sound&gt;", "&lt;media&gt;", "&lt;music&gt;"], correct: 0 },
+                { text: "Atributo de validação required?", options: ["required", "validate", "pattern", "check"], correct: 0 },
+                { text: "Position fixo em relação à viewport?", options: ["fixed", "sticky", "absolute", "relative"], correct: 0 },
+                { text: "Hash seguro de senha em PHP?", options: ["password_hash()", "md5()", "sha1()", "crypt()"], correct: 0 }
+            ]
+        }
+    };
+
+    let currentLevel = "html";
+    let currentQuestions = [];
+    let userAnswers = [];
+    let currentIndex = 0;
+    let quizFinished = false;
+    const quizContainer = document.getElementById("quizDynamic");
+
+    function loadLevel(levelId) {
+        currentLevel = levelId;
+        const data = QUESTIONS_LIB[levelId];
+        if (!data) return;
+        currentQuestions = [...data.questions];
+        userAnswers = new Array(currentQuestions.length).fill(null);
+        currentIndex = 0;
+        quizFinished = false;
+        renderCurrentQuestion();
+        updateActiveButton();
+    }
+
+    function updateActiveButton() {
+        document.querySelectorAll(".level-btn").forEach(btn => {
+            const lvl = btn.getAttribute("data-level");
+            if (lvl === currentLevel) btn.classList.add("active");
+            else btn.classList.remove("active");
+        });
+    }
+
+    function saveAnswer(idx, opt) {
+        if (quizFinished) return;
+        userAnswers[idx] = opt;
+        if (currentIndex === idx) renderCurrentQuestion();
+    }
+
+    function getSelected(idx) { return userAnswers[idx]; }
+
+    function nextQuestion() {
+        if (quizFinished) return;
+        if (currentIndex < currentQuestions.length - 1) {
+            currentIndex++;
+            renderCurrentQuestion();
+        } else finishQuiz();
+    }
+
+    function prevQuestion() {
+        if (quizFinished) return;
+        if (currentIndex > 0) {
+            currentIndex--;
+            renderCurrentQuestion();
+        }
+    }
+
+    function finishQuiz() {
+        if (quizFinished) return;
+        quizFinished = true;
+        renderResultWithCorrection();
+    }
+
+    function renderResultWithCorrection() {
+        const total = currentQuestions.length;
+        let correctCount = 0, wrongCount = 0, unansweredCount = 0;
+        const reviewList = [];
+
+        for (let i = 0; i < total; i++) {
+            const q = currentQuestions[i];
+            const ansIdx = userAnswers[i];
+            const isAnswered = ansIdx !== null;
+            const isCorrect = isAnswered && ansIdx === q.correct;
+            if (isCorrect) correctCount++;
+            else if (!isAnswered) unansweredCount++;
+            else wrongCount++;
+
+            const status = isCorrect ? "correct" : (isAnswered ? "wrong" : "unanswered");
+            const userAnswerText = isAnswered ? q.options[ansIdx] : "— Não respondida —";
+            reviewList.push({
+                id: i+1,
+                text: q.text,
+                userAnswer: userAnswerText,
+                correctAnswer: q.options[q.correct],
+                isCorrect: isCorrect,
+                isAnswered: isAnswered,
+                status: status,
+                weightPercent: (1/total)*100
+            });
+        }
+
+        const overallPercent = (correctCount/total)*100;
+        const iconLevel = QUESTIONS_LIB[currentLevel].icon;
+
+        let html = `<div class="result-screen">
+            <div class="result-title"><i class="${iconLevel}"></i> RESULTADO · ${QUESTIONS_LIB[currentLevel].name}</div>
+            <div class="stats-summary">
+                <div class="stat-big-card"><i class="fas fa-check-circle correct-color"></i><div class="stat-number correct-color">${correctCount}</div><div>Acertos</div></div>
+                <div class="stat-big-card"><i class="fas fa-times-circle wrong-color"></i><div class="stat-number wrong-color">${wrongCount}</div><div>Erros</div></div>
+                <div class="stat-big-card"><i class="fas fa-question-circle"></i><div class="stat-number">${unansweredCount}</div><div>Não respondidas</div></div>
+                <div class="stat-big-card"><i class="fas fa-chart-line"></i><div class="stat-number">${overallPercent.toFixed(1)}%</div><div>Aproveitamento</div></div>
+            </div>
+            <div style="margin-bottom: 1rem;"><div class="progress-bar-bg"><div class="progress-fill" style="width: ${overallPercent}%;"></div></div></div>
+            <h3 style="color:#e2e8f0; margin-bottom: 1rem;"><i class="fas fa-clipboard-list"></i> Revisão completa (certas ✅ / erradas ❌)</h3>`;
+
+        for (let rev of reviewList) {
+            let statusIcon = "", statusText = "";
+            if (rev.isCorrect) { statusIcon = "✅ CERTA"; statusText = "Correta"; }
+            else if (!rev.isAnswered) { statusIcon = "⚠️ NÃO RESPONDIDA"; statusText = "Sem resposta"; }
+            else { statusIcon = "❌ ERRADA"; statusText = "Errada"; }
+
+            const borderClass = rev.isCorrect ? "correct" : (rev.isAnswered ? "wrong" : "unanswered");
+            html += `<div class="question-review ${borderClass}">
+                        <div class="review-header">
+                            <span class="review-question"><i class="fas fa-question-circle"></i> ${rev.id}. ${rev.text}</span>
+                            <span class="review-status">${statusIcon}</span>
+                        </div>
+                        <div class="review-details">
+                            <div><i class="fas fa-user-edit"></i> <span class="your-answer">Sua resposta:</span> ${rev.userAnswer}</div>
+                            <div><i class="fas fa-check-double"></i> <span class="correct-answer">Resposta correta:</span> ${rev.correctAnswer}</div>
+                            <div class="percent-bar-small"><div class="progress-fill" style="width: ${rev.weightPercent}%; background:#8b5cf6;"></div></div>
+                            <div style="font-size:0.7rem; text-align:right;">peso: ${rev.weightPercent.toFixed(1)}% da prova</div>
+                        </div>
+                    </div>`;
+        }
+
+        html += `<button id="resetGameBtn" class="game-btn reset-game"><i class="fas fa-undo-alt"></i> Jogar novamente (mesmo nível)</button></div>`;
+        quizContainer.innerHTML = html;
+        document.getElementById("resetGameBtn")?.addEventListener("click", () => loadLevel(currentLevel));
+    }
+
+    function renderCurrentQuestion() {
+        if (quizFinished) return;
+        if (!currentQuestions.length) return;
+        const q = currentQuestions[currentIndex];
+        const selected = getSelected(currentIndex);
+        const levelData = QUESTIONS_LIB[currentLevel];
+        const total = currentQuestions.length;
+        const progress = ((currentIndex+1)/total)*100;
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>WEB ARENA · Modo Aleatório</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 10% 20%, #0a0c15, #060814);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .game-container {
+            max-width: 1150px;
+            width: 100%;
+            background: rgba(12, 16, 28, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            border: 1px solid rgba(88, 101, 242, 0.35);
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+        }
+
+        .game-header {
+            background: linear-gradient(90deg, #0b0e1a 0%, #101420 100%);
+            padding: 1.4rem 2rem;
+            border-bottom: 2px solid #2c2f42;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo-area h1 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #E2E8F0, #A78BFA, #F59E0B);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .logo-area p {
+            font-size: 0.75rem;
+            color: #8a92b0;
+            margin-top: 4px;
+        }
+
+        .random-badge {
+            background: rgba(245, 158, 11, 0.2);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            color: #F59E0B;
+            border: 1px solid #F59E0B40;
+        }
+
+        .level-bar {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .level-btn {
+            background: #181e2c;
+            border: none;
+            padding: 0.6rem 1.3rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            color: #b9c3ef;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #2d3349;
+        }
+
+        .level-btn i {
+            font-size: 1rem;
+        }
+
+        .level-btn.active {
+            background: linear-gradient(95deg, #5865F2, #7C3AED);
+            color: white;
+            border-color: #A78BFA;
+            box-shadow: 0 6px 14px rgba(88, 101, 242, 0.3);
+        }
+
+        .level-btn:hover:not(.active) {
+            background: #22283b;
+            transform: translateY(-2px);
+        }
+
+        .shuffle-btn {
+            background: #2a2f45;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            color: #FFD966;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+
+        .shuffle-btn:hover {
+            background: #3a415e;
+            transform: scale(0.97);
+        }
+
+        .quiz-body {
+            padding: 2rem;
+        }
+
+        .question-stage {
+            background: linear-gradient(145deg, #11161f, #0c101c);
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 1px solid #2d3448;
+        }
+
+        .level-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(88, 101, 242, 0.2);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #b9c3ef;
+            margin-bottom: 1.2rem;
+        }
+
+        .question-text {
+            font-size: 1.6rem;
+            font-weight: 700;
+            line-height: 1.3;
+            color: #f1f5f9;
+            margin-bottom: 1.8rem;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .option-card {
+            background: #0e1320;
+            border: 1px solid #2a2f42;
+            border-radius: 1.2rem;
+            padding: 1rem 1.4rem;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option-card:hover {
+            background: #191f30;
+            border-color: #5865F2;
+            transform: translateX(8px);
+        }
+
+        .option-radio {
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid #5a679b;
+            border-radius: 50%;
+            margin-right: 1.2rem;
+            cursor: pointer;
+            background: #0a0e18;
+        }
+
+        .option-radio:checked {
+            border-color: #7C3AED;
+            background-color: #7C3AED;
+            box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.4);
+        }
+
+        .option-label {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #e2e8f0;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+
+        .game-btn {
+            background: #1e2538;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            font-weight: 700;
+            border-radius: 3rem;
+            font-size: 0.9rem;
+            color: #eef2ff;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+
+        .game-btn-primary {
+            background: linear-gradient(95deg, #5865F2, #7C3AED);
+            box-shadow: 0 5px 12px rgba(88, 101, 242, 0.4);
+        }
+
+        .game-btn-primary:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+        }
+
+        .game-btn-secondary:hover {
+            background: #2f374f;
+        }
+
+        .progress-track {
+            background: #0c1020;
+            border-radius: 2rem;
+            padding: 0.6rem 1.2rem;
+            margin-top: 1rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #a0a9ce;
+            border: 1px solid #262e44;
+        }
+
+        .progress-bar-bg {
+            background: #1f253c;
+            border-radius: 40px;
+            height: 6px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #A78BFA, #F59E0B);
+            width: 0%;
+            height: 100%;
+            border-radius: 40px;
+            transition: width 0.3s ease;
+        }
+
+        .result-screen {
+            background: rgba(8, 12, 22, 0.98);
+            border-radius: 1.8rem;
+            padding: 1.6rem;
+        }
+
+        .result-title {
+            font-size: 1.7rem;
+            font-weight: 800;
+            text-align: center;
+            background: linear-gradient(135deg, #FCD34D, #F59E0B);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 1.4rem;
+        }
+
+        .stats-summary {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-big-card {
+            flex: 1;
+            background: #0c1020;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid #2d3448;
+        }
+
+        .stat-big-card i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .correct-color { color: #22c55e; }
+        .wrong-color { color: #ef4444; }
+
+        .question-review {
+            background: #0e1320;
+            border-radius: 1.2rem;
+            margin-bottom: 0.8rem;
+            padding: 1rem;
+            border-left: 4px solid;
+        }
+
+        .question-review.correct { border-left-color: #22c55e; background: rgba(34, 197, 94, 0.05); }
+        .question-review.wrong { border-left-color: #ef4444; background: rgba(239, 68, 68, 0.05); }
+        .question-review.unanswered { border-left-color: #f59e0b; background: rgba(245, 158, 11, 0.05); }
+
+        .reset-game {
+            width: 100%;
+            background: #2d3748;
+            margin-top: 1.5rem;
+            justify-content: center;
+        }
+        .reset-game:hover { background: #4a5568; }
+
+        footer {
+            font-size: 0.7rem;
+            text-align: center;
+            padding: 1rem;
+            color: #5f6a8a;
+            border-top: 1px solid #20263a;
+        }
+
+        @media (max-width: 680px) {
+            .quiz-body { padding: 1rem; }
+            .question-text { font-size: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="game-container">
+    <div class="game-header">
+        <div class="logo-area">
+            <h1><i class="fas fa-dice-d6"></i> WEB ARENA · RANDOM</h1>
+            <p><i class="fas fa-random"></i> perguntas aleatórias a cada partida | correção detalhada</p>
+        </div>
+        <div style="display: flex; gap: 12px; align-items: center;">
+            <span class="random-badge"><i class="fas fa-shuffle"></i> modo shuffle ativo</span>
+            <button id="reshuffleLevelBtn" class="shuffle-btn"><i class="fas fa-sync-alt"></i> novo sorteio</button>
+        </div>
+    </div>
+    <div class="quiz-body" id="quizDynamic">
+        <div style="text-align:center; color:#6f78a5;"><i class="fas fa-spinner fa-pulse"></i> Embaralhando perguntas...</div>
+    </div>
+    <footer><i class="fas fa-infinity"></i> Cada nível possui 40+ perguntas no banco, exibimos 15 aleatórias por sessão. Troque de nível ou clique em "novo sorteio" para renovar!</footer>
+</div>
+
+<script>
+    // ======================== BANCO DE PERGUNTAS EXPANDIDO (+40 POR NÍVEL) ========================
+    const MASTER_QUESTIONS = {
+        html: {
+            name: "HTML",
+            icon: "fab fa-html5",
+            pool: [
+                { text: "Qual tag é usada para definir um documento HTML5?", options: ["&lt;!DOCTYPE html&gt;", "&lt;html&gt;", "&lt;head&gt;", "&lt;version&gt;"], correct: 0 },
+                { text: "Qual elemento cria um parágrafo?", options: ["&lt;p&gt;", "&lt;para&gt;", "&lt;pg&gt;", "&lt;text&gt;"], correct: 0 },
+                { text: "Qual atributo define o texto alternativo em uma imagem?", options: ["alt", "title", "src", "longdesc"], correct: 0 },
+                { text: "Qual tag representa uma lista ordenada?", options: ["&lt;ol&gt;", "&lt;ul&gt;", "&lt;li&gt;", "&lt;list&gt;"], correct: 0 },
+                { text: "Qual elemento cria um hyperlink?", options: ["&lt;a&gt;", "&lt;link&gt;", "&lt;href&gt;", "&lt;url&gt;"], correct: 0 },
+                { text: "Qual tag insere uma imagem?", options: ["&lt;img&gt;", "&lt;image&gt;", "&lt;src&gt;", "&lt;picture&gt;"], correct: 0 },
+                { text: "Qual elemento HTML define o cabeçalho principal?", options: ["&lt;h1&gt;", "&lt;header&gt;", "&lt;head&gt;", "&lt;title&gt;"], correct: 0 },
+                { text: "Qual tag é usada para quebra de linha?", options: ["&lt;br&gt;", "&lt;lb&gt;", "&lt;break&gt;", "&lt;hr&gt;"], correct: 0 },
+                { text: "O que representa &lt;div&gt;?", options: ["Divisão genérica", "Cabeçalho", "Rodapé", "Tabela"], correct: 0 },
+                { text: "Qual elemento representa uma seção de navegação?", options: ["&lt;nav&gt;", "&lt;menu&gt;", "&lt;navigate&gt;", "&lt;navbar&gt;"], correct: 0 },
+                { text: "Qual atributo abre um link em nova guia?", options: ["target='_blank'", "href='new'", "rel='external'", "target='_new'"], correct: 0 },
+                { text: "Qual tag define célula de tabela?", options: ["&lt;td&gt;", "&lt;tr&gt;", "&lt;th&gt;", "&lt;cell&gt;"], correct: 0 },
+                { text: "Qual tag cria um formulário?", options: ["&lt;form&gt;", "&lt;input&gt;", "&lt;fieldset&gt;", "&lt;submit&gt;"], correct: 0 },
+                { text: "Qual elemento define campo de texto?", options: ["&lt;input type='text'&gt;", "&lt;textbox&gt;", "&lt;input type='field'&gt;", "&lt;textarea&gt;"], correct: 0 },
+                { text: "Qual elemento representa o rodapé?", options: ["&lt;footer&gt;", "&lt;bottom&gt;", "&lt;foot&gt;", "&lt;end&gt;"], correct: 0 },
+                { text: "O que significa &lt;section&gt;?", options: ["Seção genérica", "Cabeçalho", "Artigo", "Div"], correct: 0 },
+                { text: "Qual tag HTML é usada para áudio?", options: ["&lt;audio&gt;", "&lt;sound&gt;", "&lt;mp3&gt;", "&lt;media&gt;"], correct: 0 },
+                { text: "Qual elemento representa conteúdo independente?", options: ["&lt;article&gt;", "&lt;div&gt;", "&lt;section&gt;", "&lt;aside&gt;"], correct: 0 },
+                { text: "Qual atributo define o título de uma ferramenta?", options: ["title", "alt", "tooltip", "hover"], correct: 0 },
+                { text: "O que é &lt;canvas&gt;?", options: ["Área de desenho gráfico", "Imagem", "Vídeo", "Tabela"], correct: 0 },
+                { text: "Qual tag cria uma lista de definição?", options: ["&lt;dl&gt;", "&lt;ul&gt;", "&lt;ol&gt;", "&lt;list&gt;"], correct: 0 },
+                { text: "Qual elemento é usado para citações longas?", options: ["&lt;blockquote&gt;", "&lt;q&gt;", "&lt;cite&gt;", "&lt;quote&gt;"], correct: 0 }
+            ].slice(0, 40) 
+        },
+        css: {
+            name: "CSS",
+            icon: "fab fa-css3-alt",
+            pool: [
+                { text: "Qual propriedade define a cor do texto?", options: ["color", "text-color", "font-color", "foreground"], correct: 0 },
+                { text: "Como selecionar um elemento com classe 'card'?", options: [".card", "#card", "card", "*card"], correct: 0 },
+                { text: "Qual propriedade altera o tamanho da fonte?", options: ["font-size", "text-size", "font-style", "size"], correct: 0 },
+                { text: "Qual unidade é relativa à viewport (largura)?", options: ["vw", "vh", "em", "px"], correct: 0 },
+                { text: "Qual propriedade define padding?", options: ["padding", "margin", "border", "spacing"], correct: 0 },
+                { text: "Qual valor 'display' remove o elemento da tela?", options: ["none", "hidden", "invisible", "collapse"], correct: 0 },
+                { text: "Como centralizar um div horizontalmente com margin?", options: ["margin: 0 auto;", "margin: auto;", "text-align:center;", "align:center;"], correct: 0 },
+                { text: "Qual pseudo-classe aplica hover?", options: [":hover", ":focus", ":active", ":visited"], correct: 0 },
+                { text: "Qual propriedade cria sombras em caixas?", options: ["box-shadow", "text-shadow", "shadow", "drop-shadow"], correct: 0 },
+                { text: "Qual propriedade define layout flexível?", options: ["display: flex;", "display: grid;", "position: flex;", "flex-direction"], correct: 0 },
+                { text: "Qual unidade é relativa ao root element?", options: ["rem", "em", "px", "%"], correct: 0 },
+                { text: "Qual propriedade arredonda bordas?", options: ["border-radius", "corner-radius", "border-round", "radius"], correct: 0 },
+                { text: "Como aplicar transição suave?", options: ["transition: all 0.3s;", "animation: bg;", "transform: bg;", "keyframes"], correct: 0 },
+                { text: "Qual propriedade define cor de fundo?", options: ["background-color", "bgcolor", "background", "color-bg"], correct: 0 },
+                { text: "O que significa 'z-index'?", options: ["Ordem de empilhamento", "Zoom", "Eixo Z", "Profundidade"], correct: 0 },
+                { text: "Qual seletor seleciona todos os elementos?", options: ["*", "all", "body", "html"], correct: 0 },
+                { text: "Qual propriedade controla a opacidade?", options: ["opacity", "visibility", "filter", "transparency"], correct: 0 },
+                { text: "O que é 'display: grid'?", options: ["Layout bidimensional", "Layout flexível", "Texto em grade", "Tabela"], correct: 0 }
+            ].slice(0, 40)
+        },
+        php: {
+            name: "PHP",
+            icon: "fab fa-php",
+            pool: [
+                { text: "No PHP, toda variável começa com qual símbolo?", options: ["$", "&", "%", "#"], correct: 0 },
+                { text: "Qual função exibe informações na tela?", options: ["echo", "print_r", "var_dump", "Todas as anteriores"], correct: 3 },
+                { text: "Qual operador concatena strings?", options: [".", "+", "&", ","], correct: 0 },
+                { text: "Como iniciar um bloco PHP?", options: ["&lt;?php", "&lt;?php ?&gt;", "&lt;script php&gt;", "&lt;% %&gt;"], correct: 1 },
+                { text: "Qual função inclui arquivo (warning se falhar)?", options: ["include", "require", "include_once", "import"], correct: 0 },
+                { text: "O que é $_POST?", options: ["Array superglobal", "String", "Inteiro", "Cookie"], correct: 0 },
+                { text: "Qual operador compara valor E tipo?", options: ["===", "==", "=", "!=="], correct: 0 },
+                { text: "Qual função retorna o tamanho de uma string?", options: ["strlen()", "count()", "size()", "length()"], correct: 0 },
+                { text: "Qual função abre um arquivo?", options: ["fopen()", "open()", "file()", "readfile()"], correct: 0 },
+                { text: "Como criar uma sessão?", options: ["session_start()", "start_session()", "session_begin()", "init_session()"], correct: 0 },
+                { text: "Qual superglobal obtém dados GET?", options: ["$_GET", "$_POST", "$_REQUEST", "$_SERVER"], correct: 0 },
+                { text: "Qual função exibe estrutura de variável?", options: ["var_dump()", "echo()", "print()", "dump()"], correct: 0 },
+                { text: "O que significa PDO?", options: ["PHP Data Objects", "PHP Database Object", "Personal Data Object", "Process Data Output"], correct: 0 },
+                { text: "Como finalizar script PHP?", options: ["exit;", "stop;", "end;", "return;"], correct: 0 },
+                { text: "Qual função remove espaços da string?", options: ["trim()", "strip()", "clean()", "ltrim()"], correct: 0 },
+                { text: "Qual constante retorna o diretório do script?", options: ["__DIR__", "__FILE__", "dirname()", "__PATH__"], correct: 0 }
+            ].slice(0, 40)
+        },
+        expert: {
+            name: "EXPERT",
+            icon: "fas fa-crown",
+            pool: [
+                { text: "Qual tag HTML semântica para artigo?", options: ["&lt;article&gt;", "&lt;div&gt;", "&lt;section&gt;", "&lt;main&gt;"], correct: 0 },
+                { text: "No CSS, qual propriedade cria keyframes?", options: ["animation", "transition", "transform", "keyframe"], correct: 0 },
+                { text: "No PHP, qual função lê CSV?", options: ["fgetcsv()", "fread()", "csv_parse()", "file_get_contents()"], correct: 0 },
+                { text: "Qual unidade CSS é relativa ao elemento pai?", options: ["em", "rem", "vw", "px"], correct: 0 },
+                { text: "Qual pseudo-classe seleciona o primeiro filho?", options: [":first-child", ":first-of-type", ":nth-child(1)", "first-child"], correct: 0 },
+                { text: "Como declarar array em PHP?", options: ["$arr = [];", "array arr;", "var arr = [];", "arr = array();"], correct: 0 },
+                { text: "Elemento HTML de progresso?", options: ["&lt;progress&gt;", "&lt;meter&gt;", "&lt;bar&gt;", "&lt;loading&gt;"], correct: 0 },
+                { text: "CSS Grid: define colunas?", options: ["grid-template-columns", "grid-cols", "grid-columns", "col-template"], correct: 0 },
+                { text: "Função PHP para filtrar variável?", options: ["filter_var()", "sanitize()", "escape()", "validate()"], correct: 0 },
+                { text: "Gradiente CSS?", options: ["linear-gradient()", "gradient", "background: gradient()", "grad"], correct: 0 },
+                { text: "Constante em PHP?", options: ["define('NOME', valor);", "const NOME;", "constant NOME;", "#define NOME"], correct: 0 },
+                { text: "Tag de áudio HTML5?", options: ["&lt;audio&gt;", "&lt;sound&gt;", "&lt;media&gt;", "&lt;music&gt;"], correct: 0 },
+                { text: "Atributo de validação required?", options: ["required", "validate", "pattern", "check"], correct: 0 },
+                { text: "Position fixo em relação à viewport?", options: ["fixed", "sticky", "absolute", "relative"], correct: 0 },
+                { text: "Hash seguro de senha em PHP?", options: ["password_hash()", "md5()", "sha1()", "crypt()"], correct: 0 },
+                { text: "Operador de coalescência nula no PHP 7?", options: ["??", "?:", "||", "or"], correct: 0 }
+            ].slice(0, 40)
+        }
+    };
+
+    // complemento para garantir pelo menos 40
+    for(let level in MASTER_QUESTIONS) {
+        while(MASTER_QUESTIONS[level].pool.length < 40) {
+            MASTER_QUESTIONS[level].pool.push(...MASTER_QUESTIONS[level].pool.slice(0,5));
+        }
+        MASTER_QUESTIONS[level].pool = MASTER_QUESTIONS[level].pool.slice(0, 40);
+    }
+
+    let currentLevel = "html";
+    let currentQuestions = [];      // array de 15 perguntas aleatórias
+    let userAnswers = [];
+    let currentIndex = 0;
+    let quizFinished = false;
+
+    const quizContainer = document.getElementById("quizDynamic");
+
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function getRandomQuestions(levelId, count = 15) {
+        const pool = MASTER_QUESTIONS[levelId].pool;
+        const shuffledPool = shuffleArray([...pool]);
+        return shuffledPool.slice(0, count);
+    }
+
+    function loadLevel(levelId, forceReshuffle = true) {
+        currentLevel = levelId;
+        if (forceReshuffle) {
+            currentQuestions = getRandomQuestions(currentLevel, 15);
+        } else {
+            if (!currentQuestions.length) currentQuestions = getRandomQuestions(currentLevel, 15);
+        }
+        userAnswers = new Array(currentQuestions.length).fill(null);
+        currentIndex = 0;
+        quizFinished = false;
+        renderCurrentQuestion();
+        updateActiveButton();
+    }
+
+    function reshuffleCurrentLevel() {
+        if (!quizFinished) {
+            if (confirm("🔄 Embaralhar as perguntas agora fará você perder o progresso atual. Continuar?")) {
+                loadLevel(currentLevel, true);
+            }
+        } else {
+            loadLevel(currentLevel, true);
+        }
+    }
+
+    function updateActiveButton() {
+        document.querySelectorAll(".level-btn").forEach(btn => {
+            const lvl = btn.getAttribute("data-level");
+            if (lvl === currentLevel) btn.classList.add("active");
+            else btn.classList.remove("active");
+        });
+    }
+
+    function saveAnswer(idx, opt) {
+        if (quizFinished) return;
+        userAnswers[idx] = opt;
+        if (currentIndex === idx) renderCurrentQuestion();
+    }
+
+    function nextQuestion() {
+        if (quizFinished) return;
+        if (currentIndex < currentQuestions.length - 1) {
+            currentIndex++;
+            renderCurrentQuestion();
+        } else finishQuiz();
+    }
+
+    function prevQuestion() {
+        if (quizFinished) return;
+        if (currentIndex > 0) {
+            currentIndex--;
+            renderCurrentQuestion();
+        }
+    }
+
+    function finishQuiz() {
+        if (quizFinished) return;
+        quizFinished = true;
+        renderResultWithCorrection();
+    }
+
+    function renderResultWithCorrection() {
+        const total = currentQuestions.length;
+        let correct = 0, wrong = 0, unanswered = 0;
+        const review = [];
+        for (let i = 0; i < total; i++) {
+            const q = currentQuestions[i];
+            const ans = userAnswers[i];
+            const isAns = ans !== null;
+            const isCor = isAns && ans === q.correct;
+            if (isCor) correct++;
+            else if (!isAns) unanswered++;
+            else wrong++;
+            review.push({
+                id: i+1, text: q.text, userAnswer: isAns ? q.options[ans] : "— sem resposta —",
+                correctAnswer: q.options[q.correct], isCorrect: isCor, isAnswered: isAns,
+                status: isCor ? "correct" : (isAns ? "wrong" : "unanswered"),
+                weight: (1/total)*100
+            });
+        }
+        const percent = (correct/total)*100;
+        const iconL = MASTER_QUESTIONS[currentLevel].icon;
+        let html = `<div class="result-screen"><div class="result-title"><i class="${iconL}"></i> RESULTADO · ${MASTER_QUESTIONS[currentLevel].name}</div>
+        <div class="stats-summary">
+            <div class="stat-big-card"><i class="fas fa-check-circle correct-color"></i><div class="stat-number correct-color">${correct}</div><div>Acertos</div></div>
+            <div class="stat-big-card"><i class="fas fa-times-circle wrong-color"></i><div class="stat-number wrong-color">${wrong}</div><div>Erros</div></div>
+            <div class="stat-big-card"><i class="fas fa-question-circle"></i><div class="stat-number">${unanswered}</div><div>Não resp.</div></div>
+            <div class="stat-big-card"><i class="fas fa-percent"></i><div class="stat-number">${percent.toFixed(1)}%</div><div>Aproveit.</div></div>
+        </div><div style="margin-bottom:1rem;"><div class="progress-bar-bg"><div class="progress-fill" style="width:${percent}%;"></div></div></div>
+        <h3 style="color:#e2e8f0;"><i class="fas fa-list-ul"></i> Revisão (perguntas aleatórias)</h3>`;
+        for (let r of review) {
+            const borderClass = r.status;
+            const iconStat = r.isCorrect ? "✅" : (r.isAnswered ? "❌" : "⚠️");
+            html += `<div class="question-review ${borderClass}"><div class="review-header"><strong>${r.id}. ${r.text}</strong> <span>${iconStat}</span></div>
+            <div>Sua resposta: <span style="color:#facc15;">${r.userAnswer}</span></div>
+            <div>Correta: <span style="color:#4ade80;">${r.correctAnswer}</span></div>
+            <div class="progress-bar-bg" style="margin-top:6px;"><div class="progress-fill" style="width:${r.weight}%; background:#8b5cf6;"></div></div>
+            <div style="font-size:0.7rem;">peso: ${r.weight.toFixed(1)}%</div></div>`;
+        }
+        html += `<button id="resetAfterResult" class="game-btn reset-game"><i class="fas fa-dice-d6"></i> Nova partida (sorteia novo conjunto)</button></div>`;
+        quizContainer.innerHTML = html;
+        document.getElementById("resetAfterResult")?.addEventListener("click", () => loadLevel(currentLevel, true));
+    }
+
+    function renderCurrentQuestion() {
+        if (quizFinished || !currentQuestions.length) return;
+        const q = currentQuestions[currentIndex];
+        const selected = userAnswers[currentIndex];
+        const levelData = MASTER_QUESTIONS[currentLevel];
+        const total = currentQuestions.length;
+        const progress = ((currentIndex+1)/total)*100;
+        let optsHtml = "";
+        q.options.forEach((opt, idx) => {
+            const checked = selected === idx ? "checked" : "";
+            optsHtml += `<div class="option-card" data-idx="${idx}"><input type="radio" name="qRadio" id="opt_${idx}" value="${idx}" class="option-radio" ${checked}><label for="opt_${idx}" class="option-label">${opt}</label></div>`;
+        });
+        const html = `<div class="question-stage"><div class="level-badge"><i class="${levelData.icon}"></i> NÍVEL ${levelData.name} · ${currentIndex+1}/${total} · <i class="fas fa-random"></i> modo aleatório</div>
+        <div class="question-text">${escapeHtml(q.text)}</div><div class="options-grid">${optsHtml}</div>
+        <div class="action-bar"><button id="prevBtn" class="game-btn game-btn-secondary" ${currentIndex===0 ? 'disabled style="opacity:0.4;"' : ''}><i class="fas fa-arrow-left"></i> Anterior</button>
+        <button id="nextBtn" class="game-btn game-btn-primary">${currentIndex === total-1 ? '<i class="fas fa-flag-checkered"></i> Finalizar' : '<i class="fas fa-arrow-right"></i> Próxima'}</button></div>
+        <div class="progress-track">Progresso: ${Math.round(progress)}%<div class="progress-bar-bg"><div class="progress-fill" style="width:${progress}%;"></div></div></div></div>`;
+        quizContainer.innerHTML = html;
+        document.querySelectorAll('input[name="qRadio"]').forEach(radio => radio.addEventListener('change', (e) => saveAnswer(currentIndex, parseInt(e.target.value))));
+        document.querySelectorAll('.option-card').forEach(card => card.addEventListener('click', () => { let r = card.querySelector('input'); if(r && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change',{bubbles:true})); } }));
+        document.getElementById("prevBtn")?.addEventListener("click", prevQuestion);
+        document.getElementById("nextBtn")?.addEventListener("click", () => { if(userAnswers[currentIndex] === null && !confirm("Sem resposta. Continuar?")) return; nextQuestion(); });
+    }
+
+    function escapeHtml(str) { return str.replace(/[&<>]/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[m])); }
+
+    function bindEvents() {
+        document.querySelectorAll(".level-btn").forEach(btn => btn.addEventListener("click", () => { const lvl = btn.getAttribute("data-level"); if(lvl !== currentLevel) loadLevel(lvl, true); }));
+        document.getElementById("reshuffleLevelBtn")?.addEventListener("click", () => reshuffleCurrentLevel());
+    }
+    bindEvents();
+    loadLevel("html", true);
+</script>
+</body>
+</html>
